@@ -1,0 +1,60 @@
+:root {
+  --bg: #fafafa; --fg: #1d1f23; --muted: #6b7280; --card: #fff; --line: #e5e7eb; --accent: #2563eb; --ok: #16a34a;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14161a; --fg: #e5e7eb; --muted: #9ca3af; --card: #1c1f25; --line: #2d3139; --accent: #60a5fa; --ok: #4ade80; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+.top { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); padding: 12px 20px; }
+h1 { margin: 0 0 8px; font-size: 20px; }
+.stats, .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 6px 0; }
+progress { width: 260px; height: 14px; accent-color: var(--ok); }
+button, .btn { font: inherit; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); cursor: pointer; }
+button:hover, .btn:hover { border-color: var(--accent); }
+.hint, .meta, #status, .no-guide { color: var(--muted); font-size: 13px; }
+.hint { margin: 4px 0 0; }
+main { max-width: 900px; margin: 0 auto; padding: 16px 20px 80px; }
+.month h2 { margin: 28px 0 8px; font-size: 18px; }
+.week { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 4px 12px; }
+.week > summary { cursor: pointer; font-weight: 600; padding: 6px 0; display: flex; justify-content: space-between; gap: 8px; }
+.week.done > summary span:first-child::before { content: "✓ "; color: var(--ok); }
+.day { border-top: 1px solid var(--line); padding: 4px 0; }
+.day-body > summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; padding: 4px 0; }
+.day-title { flex: 1; }
+.badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.day.done .badge { color: var(--ok); border-color: var(--ok); }
+.day.done .day-title { text-decoration: line-through; color: var(--muted); }
+.action { margin: 4px 0 8px; color: var(--muted); }
+h5 { margin: 12px 0 4px; font-size: 14px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { padding: 2px 0; }
+.items .depth-1 { margin-left: 22px; }
+.items .depth-2 { margin-left: 44px; }
+label { cursor: pointer; }
+input[type=checkbox] { margin-right: 4px; accent-color: var(--ok); }
+code { background: color-mix(in srgb, var(--muted) 18%, transparent); padding: 0 4px; border-radius: 4px; font-size: 13px; }
+.bulk { display: flex; gap: 6px; margin: 4px 0; }
+.bulk button { font-size: 12px; padding: 2px 8px; }
+.notes { display: block; margin-top: 12px; font-size: 13px; color: var(--muted); }
+textarea { width: 100%; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px; margin-top: 4px; }
+.hide-done .day.done { display: none; }
+a { color: var(--accent); }
+a.day { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+a.day:hover .day-title { text-decoration: underline; }
+a.btn { text-decoration: none; color: var(--fg); }
+.daynav { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.daynav span a { margin-left: 12px; }
+.goal { margin: 12px 0 4px; }
+.toggle { display: block; margin: 8px 0; }
+body.done h1 { text-decoration: line-through; color: var(--muted); }
+body.done #day-progress { color: var(--ok); border-color: var(--ok); }
+.row { padding: 3px 0; }
+.row.depth-1, pre.depth-1 { margin-left: 22px; }
+.row.depth-2, pre.depth-2 { margin-left: 44px; }
+.row.depth-3, pre.depth-3 { margin-left: 66px; }
+.row.bullet { color: var(--muted); }
+h3 { margin: 22px 0 4px; font-size: 17px; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.para { margin: 6px 0; }
+pre { background: color-mix(in srgb, var(--muted) 14%, transparent); border-radius: 6px; padding: 8px 10px; overflow-x: auto; margin-top: 4px; margin-bottom: 4px; }
+pre code { background: none; padding: 0; }
